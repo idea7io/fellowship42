@@ -152,8 +152,9 @@ describes the full local evaluation. `pnpm dev:site` starts the separate public
 project site.
 
 The acceptance journeys run both website setup paths against production builds
-on isolated synthetic state. They drive Chromium at `/usr/bin/chromium`; set
-`CHROMIUM_PATH` to use another Chromium or Chrome executable.
+on isolated synthetic state. They drive Chromium at `/usr/bin/chromium`, or
+Google Chrome when that is not installed; set `CHROMIUM_PATH` to use another
+Chromium or Chrome executable.
 
 ```bash
 pnpm acceptance:fellowship42-first

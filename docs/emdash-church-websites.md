@@ -383,8 +383,9 @@ pnpm acceptance:fellowship42-first   # Chromium with virtual passkeys
 pnpm acceptance:emdash-first         # a separate EmDash site from packed tarballs
 ```
 
-Both drive Chromium at `/usr/bin/chromium` unless `CHROMIUM_PATH` names
-another Chromium or Chrome executable, and stop at once if it is missing. The
+Both drive Chromium at `/usr/bin/chromium`, or Google Chrome when that is not
+installed, unless `CHROMIUM_PATH` names another Chromium or Chrome executable.
+They stop at once if the browser is missing. The
 EmDash-first journey needs network access to install the independent site's
 dependencies.
 
