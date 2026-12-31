@@ -27,10 +27,12 @@ const bin = (dir, name) => path.join(dir, 'node_modules/.bin', name)
  * a missing browser fails at once with an instruction instead of minutes in.
  */
 export function chromiumPath() {
-  const executable = process.env.CHROMIUM_PATH ?? '/usr/bin/chromium'
+  const installed = ['/usr/bin/chromium', '/usr/bin/google-chrome-stable']
+  const executable =
+    process.env.CHROMIUM_PATH ?? installed.find(existsSync) ?? installed[0]
   if (!existsSync(executable)) {
     console.error(
-      `Chromium was not found at ${executable}. Install Chromium, or set CHROMIUM_PATH to a Chromium or Chrome executable.`,
+      `Chromium was not found at ${executable}. Install Chromium or Google Chrome, or set CHROMIUM_PATH to a Chromium or Chrome executable.`,
     )
     process.exit(1)
   }
